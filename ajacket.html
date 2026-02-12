@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <title>eCommerce Project/add-to-cart</title>
+    <link rel="icon" href="./img/web_base_/eCommerce Logo.png" type="image/x-icon" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" />
+    <link rel="stylesheet" href="css/mdb.min.css" />
+
+    <style>
+      /* Custom Scrollbar */
+      aside div[style*="cursor:pointer"]:hover { opacity:0.85; }
+      aside::-webkit-scrollbar, aside div::-webkit-scrollbar { width:5px; }
+      aside::-webkit-scrollbar-thumb, aside div::-webkit-scrollbar-thumb { background:#0f3460; border-radius:3px; }
+      aside::-webkit-scrollbar-track, aside div::-webkit-scrollbar-track { background:#16213e; }
+
+      /* Base Layout Styles */
+      body {
+        background-color: #1a1a1a; /* Match main bg */
+      }
+      
+      .page-wrapper {
+        min-height: 100vh;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        padding-top: 58px; /* Height of fixed navbar */
+      }
+
+      /* Sidebar & Main Layout - Mobile First (Default) */
+      .sidebar-purchase, .sidebar-details {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        color: #eee;
+        background: #212529;
+      }
+
+      .sidebar-purchase {
+        border-bottom: 2px solid #5C3317; /* Separator on mobile */
+      }
+
+      .sidebar-details {
+        border-top: 2px solid #5C3317; /* Separator on mobile */
+        overflow-y: auto;
+      }
+
+      .main-content {
+        flex: 1;
+        background: #1a1a1a;
+        padding: 30px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .product-image {
+        max-width: 100%;
+        height: auto;
+        max-height: 500px;
+        object-fit: contain;
+      }
+
+      /* DESKTOP STYLES (Large screens only) */
+      @media (min-width: 992px) {
+        .sidebar-purchase {
+          width: 280px; 
+          border-right: 2px solid #5C3317;
+          border-bottom: none;
+        }
+        
+        .sidebar-details {
+          width: 350px;
+          border-left: 2px solid #5C3317;
+          border-top: none;
+        }
+
+        /* Reset Image centering logic for desktop if needed */
+        .main-content {
+          display: block; 
+          text-align: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+       <div class="container-fluid">
+         <a class="navbar-brand" href="./index.html">
+          <img src="./img/web_base_/eCommerce Logo.png" alt="Logo" width="32px" height="32px" class="d-inline-block align-text-top">
+          <h3 class="d-inline-block ms-2 mb-0" style="color: chocolate; font-size: 1.5rem;">eCommerce Platform</h3>
+         </a>
+         
+         <button class="navbar-toggler" type="button" data-mdb-toggle="collapse" data-mdb-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
+           <i class="fas fa-bars"></i>
+         </button>
+
+         <div class="collapse navbar-collapse justify-content-end" id="navbarContent">
+           <form class="d-flex input-group w-auto mt-3 mt-lg-0">
+             <input
+              type="search"
+              class="form-control rounded"
+              placeholder="Search"
+              aria-label="Search"
+              aria-describedby="search-addon"
+              />
+              <span class="input-group-text border-0 text-white" id="search-addon">
+                 <i class="fas fa-search"></i>
+              </span>
+            </form>
+         </div>
+        </div>
+     </nav>
+
+     <div class="page-wrapper d-flex flex-column flex-lg-row">
+
+    <aside class="sidebar-purchase order-3 order-lg-1">
+
+        <div style="padding:20px; background:#3B1F0B; text-align:center;">
+            <h2 style="font-size:1.3rem; color:#D2691E; margin:0;">🛒 Purchase</h2>
+        </div>
+
+        <div style="flex:1; padding:25px; display:flex; flex-direction:column; justify-content:center; gap:20px;">
+            <h3 style="font-size:1.2rem; color:#F5DEB3; margin:0; text-align:center;">American Jacket</h3>
+
+            <div style="text-align:center; padding:20px; background:#2C2C2C; border-radius:12px; border:1px solid #5C3317;">
+                <p style="font-size:0.75rem; color:#A0522D; text-transform:uppercase; letter-spacing:2px; margin:0 0 8px;">Price</p>
+                <span style="font-size:2.2rem; font-weight:800; color:#D2691E;">$89.99</span>
+            </div>
+
+            <div style="background:#2C2C2C; border-radius:12px; border:1px solid #5C3317; padding:15px;">
+                <p style="font-size:0.75rem; color:#A0522D; text-transform:uppercase; letter-spacing:2px; margin:0 0 10px;">Quantity</p>
+                <div style="display:flex; align-items:center; justify-content:center; gap:15px;">
+                    <button style="width:36px; height:36px; border:1px solid #5C3317; border-radius:8px; background:#3B1F0B; color:#D2691E; font-size:1.2rem; cursor:pointer;">−</button>
+                    <span style="font-size:1.3rem; font-weight:700; color:#F5DEB3; min-width:30px; text-align:center;">1</span>
+                    <button style="width:36px; height:36px; border:1px solid #5C3317; border-radius:8px; background:#3B1F0B; color:#D2691E; font-size:1.2rem; cursor:pointer;">+</button>
+                </div>
+            </div>
+
+            <button style="width:100%; padding:15px; border:none; border-radius:10px; background:#8B4513; color:#fff; font-size:1rem; font-weight:700; cursor:pointer; text-transform:uppercase; letter-spacing:1px;">
+              <a href="./thanks.html">🛒 Add to Cart</a>
+            </button>
+
+            <button style="width:100%; padding:12px; border:2px solid #D2691E; border-radius:10px; background:transparent; color:#D2691E; font-size:0.9rem; font-weight:700; cursor:pointer; text-transform:uppercase; letter-spacing:1px;">
+                ♡ Add to Wishlist
+            </button>
+        </div>
+    </aside>
+
+
+    <main class="main-content order-1 order-lg-2">
+            <img src="./img/products/american jacket.jpg" class="product-image" alt="Cyan Hoodie">
+    </main>
+
+
+    <aside class="sidebar-details order-2 order-lg-3">
+        <div style="padding:20px; background:#3B1F0B; text-align:center;">
+            <h2 style="font-size:1.3rem; color:#D2691E; margin:0;">📋 Item Details</h2>
+        </div>
+
+        <div style="padding:25px; flex:1;">
+            <h3 style="font-size:1.5rem; color:#F5DEB3; margin:0 0 6px;">American Jacket</h3>
+            <span style="font-size:0.72rem; color:#A0522D; text-transform:uppercase; letter-spacing:2px; display:block; margin-bottom:16px;">Clothes</span>
+
+            <div style="display:flex; align-items:center; gap:8px; margin-bottom:18px;">
+                <span style="color:#777; font-size:0.78rem;">4.2 (2,341 reviews)</span>
+            </div>
+
+            <div style="height:1px; background:#5C3317; margin-bottom:18px;"></div>
+
+            <h4 style="font-size:0.8rem; color:#A0522D; text-transform:uppercase; letter-spacing:1px; margin:0 0 10px;">Description</h4>
+            <p style="color:#aaa; line-height:1.8; font-size:0.88rem; margin:0 0 22px;">
+                an american jacket made out of soft cotton and high in quality
+            </p>
+
+            <div style="height:1px; background:#5C3317; margin-bottom:18px;"></div>
+        </div>
+    </aside>
+
+     </div>
+
+     <footer class="text-center bg-warning">
+      <div class="container pt-4">
+        <section class="mb-4">
+          <a class="btn btn-link btn-floating btn-lg text-body m-1" href="#!" role="button"><i class="fab fa-facebook-f"></i></a>
+          <a class="btn btn-link btn-floating btn-lg text-body m-1" href="#!" role="button"><i class="fab fa-twitter"></i></a>
+          <a class="btn btn-link btn-floating btn-lg text-body m-1" href="#!" role="button"><i class="fab fa-google"></i></a>
+          <a class="btn btn-link btn-floating btn-lg text-body m-1" href="#!" role="button"><i class="fab fa-instagram"></i></a>
+          <a class="btn btn-link btn-floating btn-lg text-body m-1" href="#!" role="button"><i class="fab fa-linkedin"></i></a>
+          <a class="btn btn-link btn-floating btn-lg text-body m-1" href="#!" role="button"><i class="fab fa-github"></i></a>
+        </section>
+      </div>
+      <div class="text-center p-3 bg-dark">
+          <p style="color: chocolate; margin-bottom: 0;">© 2026 Copyright:</p>
+          <a class="text-body" href="https://www.instagram.com/yussef_ra3d?igsh=MWJjeTAzd24wcWFlOQ=="><p style="color: chocolate;">eCommerceProject.com</p></a>
+      </div>
+     </footer>
+
+    <script type="text/javascript" src="js/mdb.umd.min.js"></script>
+  </body>
+</html>
